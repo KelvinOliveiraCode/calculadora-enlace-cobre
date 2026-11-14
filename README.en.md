@@ -6,7 +6,7 @@
 
 ## What it is
 
-**caboclink**: computes the loss budget of a copper link (Cat5e/Cat6/Cat6A) from a YAML file describing the channel — length, patch cords, connectors and patch panels — and prints a per-frequency verdict (`APROVADO` / caveat) with the margin in dB. It also writes a certification report in Markdown.
+**caboclink**: computes the loss budget of a copper link (Cat5e/Cat6/Cat6A) from a YAML file describing the channel, length, patch cords, connectors and patch panels, and prints a per-frequency verdict (`APROVADO` / caveat) with the margin in dB. It also writes a certification report in Markdown.
 
 The calculation adds the cable's insertion loss to the components' loss and compares the total against the ISO/IEC 11801 channel limit (see `docs/tabela-de-perdas.md`).
 
@@ -17,11 +17,11 @@ Working and tested: **72 tests** passing (`pytest tests/`). A structured-cabling
 ## Features
 
 - **`orcamento`** (budget): reads the link YAML and prints FREQ / ORÇAMENTO / LIMITE / MARGEM / SITUAÇÃO plus a final verdict.
-- **`materiais`**: lists cable categories and available components with their frequencies.
-- **`inspecionar`**: prints the loss table used as reference.
+- `materiais`: lists cable categories and available components with their frequencies.
+- `inspecionar`: prints the loss table used as reference.
 - **Certification report** (`certificacao.py`): `--laudo path.md` writes the result as Markdown through the `Laudo` class.
-- **Configurable margin**: `--margem` (default 1.5 dB) sets the minimum slack before a caveat.
-- **Input data**: material catalog and sample links in `dados/*.yaml`.
+- Configurable margin: `--margem` (default 1.5 dB) sets the minimum slack before a caveat.
+- Input data: material catalog and sample links in `dados/*.yaml`.
 
 ## Architecture
 
@@ -47,7 +47,7 @@ flowchart LR
 
 ## Repository layout
 
-```
+```text
 calculadora-enlace-cobre/
 ├── pyproject.toml · requirements.txt · LICENSE
 ├── src/caboclink/
@@ -101,15 +101,15 @@ python -m pytest tests/
 
 ## Technical decisions and trade-offs
 
-- **YAML as input**: links are described and versioned in the repository; in exchange, users must know the field names.
-- **Channel limit (ISO/IEC 11801) against the total**: cable + connectors + patch panels instead of the cable alone; closer to the real channel.
-- **Configurable margin, default 1.5 dB**: avoids approving a link sitting exactly on the limit.
-- **Markdown report**: easy to attach to site documentation; in exchange, it is not a formatted certification PDF.
+- YAML as input: links are described and versioned in the repository; in exchange, users must know the field names.
+- Channel limit (ISO/IEC 11801) against the total: cable + connectors + patch panels instead of the cable alone; closer to the real channel.
+- Configurable margin, default 1.5 dB: avoids approving a link sitting exactly on the limit.
+- Markdown report: easy to attach to site documentation; in exchange, it is not a formatted certification PDF.
 
 ## Known limitations and roadmap
 
 - Copper pairs only (no fiber, no NEXT/return-loss measurement).
-- The material catalog is fictional, based on standard ranges — it does not replace each vendor's datasheet.
+- The material catalog is fictional, based on standard ranges, it does not replace each vendor's datasheet.
 - No field measurement: it works from the values declared in the YAML.
 
 ## Development process
@@ -118,6 +118,6 @@ An individual project by Kelvin Oliveira, built with orchestrated AI agents and 
 
 ## License and author
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira.
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira.
 
 **Author**: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)

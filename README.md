@@ -6,7 +6,7 @@
 
 ## O que é
 
-**caboclink**: calcula o orçamento de perda de um enlace de cobre (Cat5e/Cat6/Cat6A) a partir de um arquivo YAML que descreve o canal — comprimento, patch cords, conectores e patch panels — e emite o veredito por frequência (`APROVADO` / ressalva) com a margem em dB. Também gera laudo de certificação em Markdown.
+**caboclink**: calcula o orçamento de perda de um enlace de cobre (Cat5e/Cat6/Cat6A) a partir de um arquivo YAML que descreve o canal, comprimento, patch cords, conectores e patch panels, e emite o veredito por frequência (`APROVADO` / ressalva) com a margem em dB. Também gera laudo de certificação em Markdown.
 
 O cálculo soma a perda de inserção do cabo à dos componentes e compara com o limite do canal da ISO/IEC 11801 (ver `docs/tabela-de-perdas.md`).
 
@@ -16,12 +16,12 @@ Funcional e testado: **72 testes** passando (`pytest tests/`). Projeto de estudo
 
 ## Funcionalidades
 
-- **`orcamento`**: lê o YAML do enlace e imprime tabela de FREQ / ORÇAMENTO / LIMITE / MARGEM / SITUAÇÃO, com veredito final.
-- **`materiais`**: lista as categorias de cabo e os componentes disponíveis (com as frequências de cada um).
-- **`inspecionar`**: mostra a tabela de perdas usada como referência.
+- `orcamento`: lê o YAML do enlace e imprime tabela de FREQ / ORÇAMENTO / LIMITE / MARGEM / SITUAÇÃO, com veredito final.
+- `materiais`: lista as categorias de cabo e os componentes disponíveis (com as frequências de cada um).
+- `inspecionar`: mostra a tabela de perdas usada como referência.
 - **Laudo de certificação** (`certificacao.py`): `--laudo caminho.md` grava o resultado em Markdown, com a classe `Laudo`.
-- **Margem configurável**: `--margem` (default 1.5 dB) define a folga mínima antes de marcar ressalva.
-- **Dados de entrada**: catálogo de materiais e enlaces de exemplo em `dados/*.yaml`.
+- Margem configurável: `--margem` (default 1.5 dB) define a folga mínima antes de marcar ressalva.
+- Dados de entrada: catálogo de materiais e enlaces de exemplo em `dados/*.yaml`.
 
 ## Arquitetura
 
@@ -47,7 +47,7 @@ flowchart LR
 
 ## Estrutura do repositório
 
-```
+```text
 calculadora-enlace-cobre/
 ├── pyproject.toml · requirements.txt · LICENSE
 ├── src/caboclink/
@@ -101,15 +101,15 @@ python -m pytest tests/
 
 ## Decisões técnicas e trade-offs
 
-- **YAML como entrada**: enlaces descritos e versionáveis no próprio repositório; em troca, exige que quem usa saiba os nomes dos campos.
-- **Limite do canal (ISO/IEC 11801) comparado ao total**: cabo + conectores + patch panels, em vez de tratar o cabo isolado; reflete o canal inteiro.
-- **Margem configurável com default 1.5 dB**: evita aprovar enlace no limite exato.
-- **Laudo em Markdown**: fácil de anexar em documentação de obra; em troca, não é um PDF com formato de certificado.
+- YAML como entrada: enlaces descritos e versionáveis no próprio repositório; em troca, exige que quem usa saiba os nomes dos campos.
+- Limite do canal (ISO/IEC 11801) comparado ao total: cabo + conectores + patch panels, em vez de tratar o cabo isolado; reflete o canal inteiro.
+- Margem configurável com default 1.5 dB: evita aprovar enlace no limite exato.
+- Laudo em Markdown: fácil de anexar em documentação de obra; em troca, não é um PDF com formato de certificado.
 
 ## Limitações conhecidas e roadmap
 
 - Só pares de cobre (não cobre fibra óptica nem avaliação de NEXT/return loss por medição real).
-- O catálogo de materiais é fictício, baseado em faixas de norma — não substitui a ficha técnica de cada fabricante.
+- O catálogo de materiais é fictício, baseado em faixas de norma, não substitui a ficha técnica de cada fabricante.
 - Sem medição de campo: trabalha com os dados declarados no YAML.
 
 ## Processo de desenvolvimento
@@ -118,6 +118,6 @@ Projeto individual de Kelvin Oliveira, construído com agentes de IA orquestrado
 
 ## Licença e autor
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira.
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira.
 
 **Autor**: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
